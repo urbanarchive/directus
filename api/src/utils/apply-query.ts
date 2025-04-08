@@ -258,6 +258,10 @@ function addJoin({ path, collection, aliasMap, rootQuery, schema, relations, kne
 					joinClause
 						.onVal(`${aliasedParentCollection}.${relation.meta!.one_collection_field!}`, '=', pathScope)
 						.andOn(
+							// knex.raw(
+							// 	getHelpers(knex).schema.castA2oPrimaryKey(),
+							// 	`${aliasedParentCollection}.${relation.field}`,
+							// ),
 							`${aliasedParentCollection}.${relation.field}`,
 							'=',
 							knex.raw(
@@ -275,6 +279,10 @@ function addJoin({ path, collection, aliasMap, rootQuery, schema, relations, kne
 					joinClause
 						.onVal(`${alias}.${relation.meta!.one_collection_field!}`, '=', parentCollection)
 						.andOn(
+							// knex.raw(
+							// 	getHelpers(knex).schema.castA2oPrimaryKey(),
+							// 	`${alias}.${relation.field}`
+							// ),
 							`${alias}.${relation.field}`,
 							'=',
 							knex.raw(

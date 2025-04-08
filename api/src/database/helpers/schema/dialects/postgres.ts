@@ -14,6 +14,10 @@ export class SchemaHelperPostgres extends SchemaHelper {
 		return getDefaultIndexName(type, collection, fields, { maxLength: 63 });
 	}
 
+	override castA2oPrimaryKey(): string {
+		return 'CAST(?? AS UUID)';
+	}
+
 	override async getDatabaseSize(): Promise<number | null> {
 		try {
 			const result = await this.knex.select(this.knex.raw(`pg_database_size(?) as size;`, [env['DB_DATABASE']]));
